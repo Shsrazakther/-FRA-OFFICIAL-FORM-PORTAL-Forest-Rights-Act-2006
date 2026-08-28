@@ -1,0 +1,16 @@
+--- src/components/FrcLettersModal.tsx
++++ src/components/FrcLettersModal.tsx
+@@ -287,11 +287,8 @@
+                         <div className="font-semibold text-white">
+                           {previewLanguage === 'en' ? letter.titleEn : (previewLanguage === 'ur' ? letter.titleUr : letter.titleHi)}
+                         </div>
+-                        <div className="text-[11px] text-slate-400">
+-                          {previewLanguage === 'en' ? letter.titleHi : letter.titleEn}
+-                        </div>
+-                        <div className="text-[10px] text-emerald-400 mt-0.5 font-mono">
+-                          {previewLanguage === 'en' ? letter.ruleRefEn : letter.ruleRefHi}
++                        <div className="text-[11px] text-emerald-400 mt-1 font-mono">
++                          {previewLanguage === 'en' ? letter.ruleRefEn : (previewLanguage === 'ur' ? letter.ruleRefUr || letter.ruleRefHi : letter.ruleRefHi)}
+                         </div>
+                       </div>
+                       <ChevronRight className={`w-4 h-4 mt-1 shrink-0 ${isSelected ? 'text-emerald-400' : 'text-slate-500'}`} />

@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    match /users/{userId} {
+      function isValidUser(data) {
+        return data.userId is string && data.userId.size() <= 128
+            && data.email is string && data.email.size() <= 256
+            && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 128))
+            && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000))
+            && (!('role' in data) || (data.role is string && data.role.size() <= 64))
+            && (!('status' in data) || (data.status is string && data.status.size() <= 64))
+            && (!('createdAt' in data) || (data.createdAt is string))
+            && (!('lastLogin' in data) || (data.lastLogin is string));
+      }
+
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId)
+                    && isValidId(userId)
+                    && incoming().keys().hasAll(['userId', 'email'])
+                    && isValidUser(incoming())
+                    && incoming().userId == request.auth.uid;
+      allow update: if isOwner(userId)
+                    && isValidUser(incoming())
+                    && incoming().userId == existing().userId;
+    }
+
+    match /users/{userId}/claimants/{claimantId} {
+      function isValidClaimant(data) {
+        return data.claimantId is string && data.claimantId.size() <= 128
+            && data.userId is string && data.userId.size() <= 128
+            && data.name is string && data.name.size() <= 200
+            && data.status is string && data.status.size() <= 64
+            && (!('fatherHusbandName' in data) || (data.fatherHusbandName is string && data.fatherHusbandName.size() <= 200))
+            && (!('village' in data) || (data.village is string && data.village.size() <= 100))
+            && (!('panchayat' in data) || (data.panchayat is string && data.panchayat.size() <= 100))
+            && (!('tehsil' in data) || (data.tehsil is string && data.tehsil.size() <= 100))
+            && (!('district' in data) || (data.district is string && data.district.size() <= 100))
+            && (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 20))
+            && (!('createdAt' in data) || data.createdAt is string)
+            && (!('updatedAt' in data) || data.updatedAt is string);
+      }
+
+      allow read: if isOwner(userId);
+      
+      allow create: if isOwner(userId)
+                    && isValidId(claimantId)
+                    && incoming().keys().hasAll(['claimantId', 'userId', 'name', 'status'])
+                    && isValidClaimant(incoming())
+                    && incoming().userId == request.auth.uid;
+                    
+      allow update: if isOwner(userId)
+                    && isValidClaimant(incoming())
+                    && incoming().userId == existing().userId
+                    && incoming().claimantId == existing().claimantId;
+                    
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/claimants/{claimantId}/claims/{claimId} {
+      function isValidClaim(data) {
+        return data.claimId is string && data.claimId.size() <= 128
+            && data.claimantId is string && data.claimantId.size() <= 128
+            && data.userId is string && data.userId.size() <= 128
+            && data.formType is string && data.formType.size() <= 16
+            && (!('status' in data) || (data.status is string && data.status.size() <= 64))
+            && (!('formData' in data) || (data.formData is string && data.formData.size() <= 500000))
+            && (!('createdAt' in data) || data.createdAt is string)
+            && (!('updatedAt' in data) || data.updatedAt is string);
+      }
+
+      allow read: if isOwner(userId);
+      
+      allow create: if isOwner(userId)
+                    && isValidId(claimId)
+                    && incoming().keys().hasAll(['claimId', 'claimantId', 'userId', 'formType'])
+                    && isValidClaim(incoming())
+                    && incoming().userId == request.auth.uid;
+                    
+      allow update: if isOwner(userId)
+                    && isValidClaim(incoming())
+                    && incoming().userId == existing().userId
+                    && incoming().claimantId == existing().claimantId
+                    && incoming().claimId == existing().claimId;
+                    
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/activities/{activityId} {
+      function isValidActivity(data) {
+        return data.activityId is string && data.activityId.size() <= 128
+            && data.userId is string && data.userId.size() <= 128
+            && data.action is string && data.action.size() <= 200
+            && (!('details' in data) || (data.details is string && data.details.size() <= 500))
+            && data.timestamp is string;
+      }
+
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+                    && isValidId(activityId)
+                    && incoming().keys().hasAll(['activityId', 'userId', 'action', 'timestamp'])
+                    && isValidActivity(incoming())
+                    && incoming().userId == request.auth.uid;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/documents/{docId} {
+      function isValidDocument(data) {
+        return data.docId is string && data.docId.size() <= 128
+            && data.userId is string && data.userId.size() <= 128
+            && data.docType is string && data.docType.size() <= 100
+            && data.title is string && data.title.size() <= 200
+            && (!('claimantId' in data) || (data.claimantId is string && data.claimantId.size() <= 128))
+            && (!('claimantName' in data) || (data.claimantName is string && data.claimantName.size() <= 200))
+            && (!('status' in data) || (data.status is string && data.status.size() <= 64))
+            && data.createdAt is string;
+      }
+
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+                    && isValidId(docId)
+                    && incoming().keys().hasAll(['docId', 'userId', 'docType', 'title', 'createdAt'])
+                    && isValidDocument(incoming())
+                    && incoming().userId == request.auth.uid;
+      allow update: if isOwner(userId)
+                    && isValidDocument(incoming())
+                    && incoming().userId == existing().userId;
+      allow delete: if isOwner(userId);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FRA Official Form Filling & PDF Generator",
+  "description": "Statutory multilingual digital form completion (English, Hindi, Urdu, Roman Urdu), official A4 Gazette PDF generation, FRC official notice & letter formats, Central Claims Record Registry, and FRA Information Portal for Forest Rights Act (FRA) Form A (IFR), Form B (CR), and Form C (CFR).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="50%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" stroke="#10b981" stroke-width="8"/>
+  <!-- Emblem Outline -->
+  <circle cx="256" cy="240" r="160" fill="none" stroke="#10b981" stroke-width="6" stroke-dasharray="8 6" opacity="0.6"/>
+  <!-- Central Trees & Scroll -->
+  <g transform="translate(156, 120) scale(0.4)">
+    <!-- Big Center Tree -->
+    <path d="M250 50 L140 210 L190 210 L100 340 L170 340 L60 480 L440 480 L330 340 L400 340 L310 210 L360 210 Z" fill="#10b981"/>
+    <!-- Tree Trunk -->
+    <rect x="220" y="480" width="60" height="80" fill="#047857" rx="6"/>
+  </g>
+  <!-- Text Banner -->
+  <rect x="76" y="380" width="360" height="68" rx="20" fill="#020617" stroke="#34d399" stroke-width="4"/>
+  <text x="256" y="424" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="28" text-anchor="middle" letter-spacing="4">FRA PORTAL</text>
+</svg>

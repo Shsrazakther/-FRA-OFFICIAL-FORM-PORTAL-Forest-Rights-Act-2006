@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">FRA Official Form Portal</string>
+    <string name="app_subtitle">Forest Rights Act, 2006</string>
+    <string name="form_portal_tagline">Form Filling &amp; Claim Management Portal</string>
+    <string name="welcome_greeting">Welcome</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="my_claims_overview">MY CLAIMS OVERVIEW</string>
+    <string name="total_claimants">Total Claimants</string>
+    <string name="draft_claims">Draft Claims</string>
+    <string name="completed_claims">Completed Claims</string>
+    <string name="generated_documents">Generated Documents</string>
+    <string name="new_claim">+ New Claim</string>
+    <string name="my_claims">My Claims</string>
+    <string name="continue_draft">Continue Draft</string>
+    <string name="documents">Documents</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="synced_just_now">Synced just now</string>
+    <string name="syncing">Syncing...</string>
+    <string name="offline_mode">Offline - Saved locally</string>
+    <string name="google_sign_in">Sign in with Google</string>
+    <string name="sign_out">Logout</string>
+</resources>

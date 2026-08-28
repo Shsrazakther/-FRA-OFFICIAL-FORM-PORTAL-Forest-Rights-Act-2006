@@ -1,0 +1,435 @@
+@import "tailwindcss";
+
+/* Multilingual Typography Support */
+:root {
+  --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', 'Arabic Typesetting', serif;
+  --font-hindi: 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+[lang="ur"],
+.lang-ur,
+.font-urdu {
+  font-family: var(--font-urdu) !important;
+  line-height: 1.8 !important;
+}
+
+[lang="hi"],
+.lang-hi,
+.font-hindi {
+  font-family: var(--font-hindi) !important;
+}
+
+/* RTL Layout Enhancements */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .ltr-only {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] input[type="text"],
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+[dir="rtl"] .space-x-reverse {
+  --tw-space-x-reverse: 1;
+}
+
+@layer base {
+  body {
+    background-color: #0f172a;
+    color: #0f172a;
+    font-family: var(--font-latin);
+  }
+
+  /* Universal high-contrast input readability fix */
+  input,
+  textarea,
+  select {
+    color: #0f172a !important;
+    background-color: #ffffff;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+
+  /* Dark themed sections and modal inputs */
+  .dark-input,
+  .bg-slate-800 input,
+  .bg-slate-800 textarea,
+  .bg-slate-800 select,
+  .bg-slate-900 input,
+  .bg-slate-900 textarea,
+  .bg-slate-900 select,
+  .bg-slate-950 input,
+  .bg-slate-950 textarea,
+  .bg-slate-950 select {
+    color: #ffffff !important;
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+  }
+
+  .dark-input::placeholder,
+  .bg-slate-800 input::placeholder,
+  .bg-slate-800 textarea::placeholder,
+  .bg-slate-900 input::placeholder,
+  .bg-slate-900 textarea::placeholder,
+  .bg-slate-950 input::placeholder,
+  .bg-slate-950 textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   OFFICIAL STATUTORY PRINT STYLESHEET (A4 Government Format)
+   ========================================================================== */
+@media print {
+  /* Reset document for clean high-contrast A4 printing */
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Universal reset for all outer React wrapper containers during print */
+  #root,
+  #root > div,
+  main,
+  .official-preview-view-root,
+  .fra-print-viewport-wrapper,
+  .fra-print-zoom-layer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    overflow: visible !important;
+  }
+
+  /* Strictly hide ALL interactive controls, headers, buttons, toolbars, sidebars, navigation, modals, toasts and clutter */
+  header,
+  nav,
+  footer,
+  aside,
+  button,
+  .no-print,
+  #navbar,
+  #app-top-action-bar,
+  #preview-control-bar,
+  #precision-grid-control-bar,
+  #form-selector-section,
+  #bottom-mobile-bar,
+  #app-main-editor-content,
+  .sticky,
+  .fixed:not(#mobile-pdf-modal-backdrop),
+  .precision-grid-overlay,
+  [data-ignore-pdf="true"],
+  [role="dialog"]:not(#printable-official-fra-form):not(#mobile-modal-printable-form),
+  .modal-backdrop,
+  .toast-container,
+  #floating-ai-assistant-btn {
+    display: none !important;
+  }
+
+  /* Unclip modal/dialog wrappers so printable elements flow cleanly across pages if triggered inside a modal */
+  .fixed.inset-0,
+  #mobile-pdf-modal-backdrop {
+    position: static !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure ONLY the printable containers are fully visible, unscaled, and centered */
+  #printable-official-fra-form,
+  #frc-letter-official-document,
+  #claims-register-print-sheet,
+  #mobile-modal-printable-form,
+  #offscreen-standby-print-container,
+  .official-a4-page,
+  .official-form-preview-container {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    overflow: visible !important;
+  }
+
+  /* Explicitly set clean white background and crisp black styling for all child elements within the preview container */
+  #printable-official-fra-form *,
+  #frc-letter-official-document *,
+  #claims-register-print-sheet *,
+  #mobile-modal-printable-form *,
+  #offscreen-standby-print-container *,
+  .official-a4-page *,
+  .official-form-preview-container * {
+    color: #000000 !important;
+    background-color: transparent;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Explicit border styling for boxes, tables, checkmarks, and signature elements in print */
+  #printable-official-fra-form .border,
+  #printable-official-fra-form [class*="border-"],
+  #printable-official-fra-form table,
+  #printable-official-fra-form th,
+  #printable-official-fra-form td,
+  #frc-letter-official-document .border,
+  #frc-letter-official-document [class*="border-"],
+  #frc-letter-official-document table,
+  #frc-letter-official-document th,
+  #frc-letter-official-document td,
+  #claims-register-print-sheet .border,
+  #claims-register-print-sheet [class*="border-"],
+  #claims-register-print-sheet table,
+  #claims-register-print-sheet th,
+  #claims-register-print-sheet td,
+  .official-a4-page .border,
+  .official-a4-page [class*="border-"],
+  .official-a4-page table,
+  .official-a4-page th,
+  .official-a4-page td {
+    border: 1px solid #000000 !important;
+  }
+
+  /* Dotted underline and bottom border preserves */
+  #printable-official-fra-form .border-b-dotted,
+  .official-a4-page .border-b-dotted,
+  #printable-official-fra-form [class*="border-dotted"],
+  .official-a4-page [class*="border-dotted"] {
+    border: none !important;
+    border-bottom: 1px dotted #000000 !important;
+  }
+
+  #printable-official-fra-form .border-t,
+  .official-a4-page .border-t {
+    border: none !important;
+    border-top: 1px solid #000000 !important;
+  }
+
+  #printable-official-fra-form .border-b,
+  .official-a4-page .border-b {
+    border: none !important;
+    border-bottom: 1px solid #000000 !important;
+  }
+
+  #printable-official-fra-form .border-b-2,
+  .official-a4-page .border-b-2 {
+    border: none !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+
+  /* Universal removal of box-shadows, filters, and opacity masks from all printable elements */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* High contrast table borders and content in print with transparent/white backgrounds */
+  table,
+  thead,
+  tbody,
+  tfoot,
+  tr,
+  th,
+  td {
+    border-color: #000000 !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  tr {
+    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  th {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  td {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  /* Prevent awkward page breaks inside sign-off and verification blocks */
+  .print-avoid-break,
+  .page-break-inside-avoid,
+  .break-inside-avoid,
+  .fra-signature-box,
+  .fra-sign-off-block,
+  .fra-keep-together {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Sequential A4 Form Pages & Document Sheets */
+  .official-a4-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 4mm 8mm 4mm 8mm !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: visible !important;
+  }
+  .official-a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-page + .print-page,
+  .frc-letter-page + .frc-letter-page,
+  .claims-register-page + .claims-register-page {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Explicit General Page Break Utilities */
+  .page-break-before,
+  .page-break-before-always,
+  .print-page-break-before,
+  .page-break-always,
+  .break-before-page,
+  .section-page-break-before,
+  .fra-page-break,
+  .fra-section-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .page-break-after,
+  .print-page-break-after,
+  .page-break-after-always,
+  .break-after-page {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  /* Form A Major Sections Explicit Page Break Rules */
+  .fra-form-a-page-2,
+  .fra-form-a-section-break,
+  .fra-form-a-nature-of-claim.page-break-before,
+  .fra-form-a-signatures.page-break-before,
+  [data-page-break="form-a-nature"],
+  [data-page-break="form-a-evidence"],
+  [data-page-break="form-a-signatures"] {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Form B Major Sections Explicit Page Break Rules */
+  .fra-form-b-page-2,
+  .fra-form-b-section-break,
+  .fra-form-b-nature-of-rights.page-break-before,
+  .fra-form-b-signatures.page-break-before,
+  [data-page-break="form-b-rights"],
+  [data-page-break="form-b-evidence"],
+  [data-page-break="form-b-signatures"] {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Form C Major Sections Explicit Page Break Rules */
+  .fra-form-c-page-2,
+  .fra-form-c-section-break,
+  .fra-form-c-resolution-section.page-break-before,
+  .fra-form-c-signatures.page-break-before,
+  [data-page-break="form-c-resolution"],
+  [data-page-break="form-c-evidence"],
+  [data-page-break="form-c-signatures"] {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Force 100% unscaled dimensions during print */
+  .print-unscaled-root,
+  .print-unscaled-root > div,
+  .print-unscaled-root * {
+    transform: none !important;
+    -webkit-transform: none !important;
+  }
+
+  /* Standard A4 Page Setup */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}

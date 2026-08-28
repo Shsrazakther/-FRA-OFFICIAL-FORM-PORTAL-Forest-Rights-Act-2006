@@ -1,0 +1,82 @@
+--- src/data/frcLettersData.ts
++++ src/data/frcLettersData.ts
+@@ -5,6 +5,7 @@
+   titleUr: string;
+   ruleRefEn: string;
+   ruleRefHi: string;
++  ruleRefUr?: string;
+   description: string;
+ }
+ 
+@@ -134,6 +135,7 @@
+     titleUr: '1. فارسٹ رائٹس دعویٰ - دستاویزات انڈیکس فہرست',
+     ruleRefEn: 'Official Statutory Checklist & Case Dossier Index',
+     ruleRefHi: 'सांविधिक दावा पत्रावली एवं दस्तावेज इंडेक्स प्रारूप',
++    ruleRefUr: 'قانونی دعویٰ ریکارڈ اور دستاویزات انڈیکس کی شکل',
+     description: 'Prescribed 18-point official checklist & case dossier index with page numbers, document details, and claimant signature.'
+   },
+   {
+@@ -142,6 +144,7 @@
+     titleUr: '2. دعویٰ وصولیابی رسید سلپ (پاوتی)',
+     ruleRefEn: 'Under Rule 11(3) of FRA Rules 2008',
+     ruleRefHi: 'वन अधिकार नियम, 2008 के नियम 11(3) के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز 2008 کے قاعدہ 11(3) کے تحت',
+     description: 'Mandatory statutory acknowledgment receipt issued by FRC upon receiving Form A, B, or C with attached evidence.'
+   },
+   {
+@@ -150,6 +153,7 @@
+     titleUr: '3. مشترکہ فیلڈ معائنہ نوٹس',
+     ruleRefEn: 'Under Rule 12(1)(a) of FRA Rules 2008',
+     ruleRefHi: 'वन अधिकार नियम, 2008 के नियम 12(1)(क) के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز 2008 کے قاعدہ 12(1)(الف) کے تحت',
+     description: 'Intimation notice to Claimant, Forest Department Beat Officer, and Revenue Patwari specifying date & spot for boundary verification.'
+   },
+   {
+@@ -158,6 +162,7 @@
+     titleUr: '4. موقع معائنہ پنچنامہ و تصدیقی رپورٹ',
+     ruleRefEn: 'Under Rule 12(1)(b) of FRA Rules 2008 / 2012',
+     ruleRefHi: 'वन अधिकार नियम, 2008/2012 के नियम 12(1)(ख) के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز 2008/2012 کے قاعدہ 12(1)(ب) کے تحت',
+     description: 'Joint spot verification Panchnama recording exact boundaries, trees, cultivation history, GPS coordinates, and signed by all parties.'
+   },
+   {
+@@ -166,6 +171,7 @@
+     titleUr: '5. گرام سبھا خصوصی اجلاس نوٹس',
+     ruleRefEn: 'Under Rule 11(4) & Rule 12 of FRA Rules',
+     ruleRefHi: 'वन अधिकार नियम के नियम 11(4) व 12 के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز کے قاعدہ 11(4) اور 12 کے تحت',
+     description: 'Public statutory notice informing village residents & claimants of Gram Sabha date, venue, and agenda for claim approvals.'
+   },
+   {
+@@ -174,6 +180,7 @@
+     titleUr: '6. گرام سبھا دعویٰ منظوری قرار داد',
+     ruleRefEn: 'Under Rule 12(3) & Section 6(1) of FRA Act',
+     ruleRefHi: 'अधिनियम की धारा 6(1) व नियम 12(3) के अंतर्गत',
++    ruleRefUr: 'ایکٹ کی دفعہ 6(1) اور قاعدہ 12(3) کے تحت',
+     description: 'Formal Gram Sabha resolution approving or modifying individual/community claims with verified land area and forwarding to SDLC.'
+   },
+   {
+@@ -182,6 +189,7 @@
+     titleUr: '7. سماعت کا موقع / وضاحت نوٹس',
+     ruleRefEn: 'Under Rule 12(4) of FRA Rules 2008',
+     ruleRefHi: 'वन अधिकार नियम, 2008 के नियम 12(4) के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز 2008 کے قاعدہ 12(4) کے تحت',
+     description: 'Statutory notice issued if any discrepancy or boundary modification arises, granting 15 days to present explanations.'
+   },
+   {
+@@ -190,6 +198,7 @@
+     titleUr: '8. سب ڈویژنل لیول کمیٹی کو ترسیل خط',
+     ruleRefEn: 'Under Section 6(2) of FRA Act, 2006',
+     ruleRefHi: 'अधिनियम की धारा 6(2) के अंतर्गत',
++    ruleRefUr: 'ایکٹ کی دفعہ 6(2) کے تحت',
+     description: 'Official dispatch letter transmitting all verified claims, Panchnama, and Gram Sabha resolutions to Sub-Divisional Officer (SDM).'
+   },
+   {
+@@ -198,6 +207,7 @@
+     titleUr: '9. خصوصی گرام سبھا میٹنگ کے لئے بی ڈی او کو درخواست',
+     ruleRefEn: 'Statutory Requirement under FRA Rules',
+     ruleRefHi: 'वन अधिकार नियम के अंतर्गत',
++    ruleRefUr: 'فارسٹ رائٹس رولز کے تحت قانونی تقاضا',
+     description: 'Formal request from the FRC Chairperson to the Block Development Officer to convene a Special Gram Sabha meeting.'
+   }
+ ];

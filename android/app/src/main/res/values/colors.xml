@@ -1,0 +1,15 @@
+<resources>
+    <!-- Professional Forest Green, Dark Navy, Slate, and Emerald palette -->
+    <color name="forest_green_primary">#059669</color>
+    <color name="forest_green_dark">#064E3B</color>
+    <color name="forest_green_light">#10B981</color>
+    <color name="dark_navy_bg">#020617</color>
+    <color name="dark_navy_surface">#0F172A</color>
+    <color name="dark_navy_card">#1E293B</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="accent_emerald">#34D399</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_rose">#F43F5E</color>
+    <color name="border_slate">#334155</color>
+</resources>

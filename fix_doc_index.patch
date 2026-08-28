@@ -1,0 +1,14 @@
+--- src/data/frcLettersData.ts
++++ src/data/frcLettersData.ts
+@@ -19,6 +19,10 @@
+ export interface DocumentIndexItem {
+   sNo: number;
+   documentName: string;
++  documentNameHi?: string;
++  documentNameUr?: string;
+   description: string;
++  descriptionHi?: string;
++  descriptionUr?: string;
+   pageNo: string;
+   isAttached: boolean;
+ }

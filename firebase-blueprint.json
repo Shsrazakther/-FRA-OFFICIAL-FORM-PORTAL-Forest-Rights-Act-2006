@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile information authenticated via Google/Firebase",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique Firebase Authentication UID",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address",
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name of the user",
+          "maxLength": 128
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar photo URL",
+          "maxLength": 1000
+        },
+        "role": {
+          "type": "string",
+          "description": "User access role",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "description": "Account status",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp ISO string of profile creation"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "Timestamp ISO string of last login"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "Claimant": {
+      "title": "FRA Claimant",
+      "description": "A claimant managed by a specific user",
+      "type": "object",
+      "properties": {
+        "claimantId": {
+          "type": "string",
+          "description": "Unique ID for the claimant",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the creator/owner",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of claimant",
+          "maxLength": 200
+        },
+        "fatherHusbandName": {
+          "type": "string",
+          "description": "Father's or Husband's name",
+          "maxLength": 200
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "panchayat": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tehsil": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "ARCHIVED", "COMPLETED", "DRAFT"],
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["claimantId", "userId", "name", "status"]
+    },
+    "FraClaim": {
+      "title": "FRA Statutory Claim Record",
+      "description": "Official FRA Claim registered for a claimant",
+      "type": "object",
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "description": "Unique ID for this claim form",
+          "maxLength": 128
+        },
+        "claimantId": {
+          "type": "string",
+          "description": "Parent claimant ID",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the creator/owner",
+          "maxLength": 128
+        },
+        "formType": {
+          "type": "string",
+          "description": "Form type identifier",
+          "enum": ["FORM_A", "FORM_B", "FORM_C"],
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "COMPLETED"],
+          "maxLength": 64
+        },
+        "formData": {
+          "type": "string",
+          "description": "Full serialized JSON of form data inputs",
+          "maxLength": 500000
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["claimId", "claimantId", "userId", "formType"]
+    },
+    "UserActivity": {
+      "title": "User Activity Log",
+      "description": "Audit trail log of user operations",
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      },
+      "required": ["activityId", "userId", "action", "timestamp"]
+    },
+    "UserDocument": {
+      "title": "Generated User Document",
+      "description": "Official document or PDF generated in the portal",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "claimantId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "claimantName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "docType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": ["docId", "userId", "docType", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Authenticated user profile data"
+    },
+    "/users/{userId}/claimants/{claimantId}": {
+      "schema": "Claimant",
+      "description": "Claimant records owned by the user"
+    },
+    "/users/{userId}/claimants/{claimantId}/claims/{claimId}": {
+      "schema": "FraClaim",
+      "description": "Claims/Forms for a specific claimant"
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": "UserActivity",
+      "description": "Audit trail log records for user actions"
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": "UserDocument",
+      "description": "Generated PDFs and FRC official documents"
+    }
+  }
+}
