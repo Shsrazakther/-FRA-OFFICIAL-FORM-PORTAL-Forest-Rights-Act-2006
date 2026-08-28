@@ -34,6 +34,8 @@ import { MyDocumentsModal } from './components/MyDocumentsModal';
 import { ReportsModal } from './components/ReportsModal';
 import { ActivityLogModal } from './components/ActivityLogModal';
 import { ProfileModal } from './components/ProfileModal';
+import { InstallAppModal } from './components/InstallAppModal';
+import { UsbPhoneExportModal } from './components/UsbPhoneExportModal';
 import { useAuth } from './context/AuthContext';
 import { useTranslation } from './context/LanguageContext';
 import { getVerificationPayload, VerificationPayload } from './utils/qrCodeGenerator';
@@ -94,6 +96,8 @@ export default function App() {
   const [printDebuggerModalOpen, setPrintDebuggerModalOpen] = useState(false);
   const [verificationModalOpen, setVerificationModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [usbExportModalOpen, setUsbExportModalOpen] = useState(false);
   const [aiAssistantModalOpen, setAiAssistantModalOpen] = useState(false);
   const [documentsModalOpen, setDocumentsModalOpen] = useState(false);
   const [reportsModalOpen, setReportsModalOpen] = useState(false);
@@ -620,6 +624,8 @@ export default function App() {
       onOpenClaimsRegister={() => setClaimsRegisterModalOpen(true)}
       onOpenFraInfo={() => setActiveView('fra-info')}
       onOpenAiAssistant={() => setAiAssistantModalOpen(true)}
+      onOpenInstallModal={() => setInstallModalOpen(true)}
+      onOpenUsbExport={() => setUsbExportModalOpen(true)}
       onOpenDocuments={() => setDocumentsModalOpen(true)}
       onOpenReports={() => setReportsModalOpen(true)}
       onOpenActivityLogs={() => setActivityLogModalOpen(true)}
@@ -646,6 +652,8 @@ export default function App() {
             onOpenClaimsRegister={() => setClaimsRegisterModalOpen(true)}
             onOpenHelpDesk={() => setHelpDeskModalOpen(true)}
             onOpenFraInfo={() => setActiveView('fra-info')}
+            onOpenInstallModal={() => setInstallModalOpen(true)}
+            onOpenUsbExport={() => setUsbExportModalOpen(true)}
           />
         </main>
       ) : activeView === 'fra-info' ? (
@@ -1075,6 +1083,30 @@ export default function App() {
       <SettingsModal
         isOpen={settingsModalOpen}
         onClose={() => setSettingsModalOpen(false)}
+        onOpenInstallModal={() => {
+          setSettingsModalOpen(false);
+          setInstallModalOpen(true);
+        }}
+        onOpenUsbExport={() => {
+          setSettingsModalOpen(false);
+          setUsbExportModalOpen(true);
+        }}
+      />
+
+      {/* Progressive Web App (PWA) & Offline Mobile / PC Installation Modal */}
+      <InstallAppModal
+        isOpen={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        onOpenUsbExport={() => {
+          setInstallModalOpen(false);
+          setUsbExportModalOpen(true);
+        }}
+      />
+
+      {/* Direct PC to Mobile Phone USB Export / Transfer Modal */}
+      <UsbPhoneExportModal
+        isOpen={usbExportModalOpen}
+        onClose={() => setUsbExportModalOpen(false)}
       />
 
       {/* User Documents Modal */}

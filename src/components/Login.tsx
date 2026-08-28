@@ -7,12 +7,16 @@ declare global {
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { PortalLogo } from './PortalLogo';
-import { ShieldCheck, Lock, CheckCircle2, AlertCircle, ArrowRight, BookOpen, FileText, Trees } from 'lucide-react';
+import { ShieldCheck, Lock, CheckCircle2, AlertCircle, ArrowRight, BookOpen, FileText, Trees, Smartphone, Download, Cable } from 'lucide-react';
+import { InstallAppModal } from './InstallAppModal';
+import { UsbPhoneExportModal } from './UsbPhoneExportModal';
 
 export const Login: React.FC = () => {
   const { signIn, signInWithGsi } = useAuth();
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [usbExportModalOpen, setUsbExportModalOpen] = useState(false);
 
   useEffect(() => {
     const clientId = (import.meta as any).env.VITE_GOOGLE_CLIENT_ID;
@@ -151,8 +155,29 @@ export const Login: React.FC = () => {
             <ArrowRight className="w-4 h-4 text-slate-500 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
+          {/* 📲 Install App (PWA & Offline) & 🔌 USB Transfer Buttons on Login Screen */}
+          <div className="w-full mt-4 space-y-2">
+            <button
+              id="login-install-app-btn"
+              onClick={() => setInstallModalOpen(true)}
+              className="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-950 to-teal-950 hover:from-emerald-900 hover:to-teal-900 border border-emerald-500/50 hover:border-emerald-400 text-emerald-300 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm hover:scale-[1.02]"
+            >
+              <Smartphone className="w-4 h-4 text-emerald-400 animate-pulse" />
+              <span>📲 Install App (Offline & PWA Ready)</span>
+            </button>
+
+            <button
+              id="login-usb-export-btn"
+              onClick={() => setUsbExportModalOpen(true)}
+              className="w-full py-2.5 px-4 bg-gradient-to-r from-teal-950 to-slate-900 hover:from-teal-900 hover:to-slate-800 border border-teal-500/50 hover:border-teal-400 text-teal-300 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm hover:scale-[1.02]"
+            >
+              <Cable className="w-4 h-4 text-teal-400 animate-pulse" />
+              <span>🔌 PC ➔ Mobile Direct USB APK Download</span>
+            </button>
+          </div>
+
           {/* Explanatory security notes */}
-          <div className="mt-8 pt-6 border-t border-slate-800 w-full text-center space-y-3">
+          <div className="mt-6 pt-6 border-t border-slate-800 w-full text-center space-y-3">
             <p className="text-xs text-slate-400 leading-relaxed font-medium">
               "Sign in with your Google Account to securely access the FRA Portal."
             </p>
@@ -163,6 +188,22 @@ export const Login: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Install App Modal */}
+      <InstallAppModal
+        isOpen={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        onOpenUsbExport={() => {
+          setInstallModalOpen(false);
+          setUsbExportModalOpen(true);
+        }}
+      />
+
+      {/* USB Transfer Modal */}
+      <UsbPhoneExportModal
+        isOpen={usbExportModalOpen}
+        onClose={() => setUsbExportModalOpen(false)}
+      />
 
       {/* Footer disclaimer & compliance reassurance */}
       <div className="mt-8 mb-2 text-center text-xs text-slate-500 flex flex-col items-center gap-1.5 relative z-10 max-w-lg">

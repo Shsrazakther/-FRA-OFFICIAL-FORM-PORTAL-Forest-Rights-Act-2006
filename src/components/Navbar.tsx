@@ -4,7 +4,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { 
   FileText, Save, FolderOpen, ShieldCheck, Printer, Eye, HelpCircle, 
   Layers, FileCheck, Phone, Database, Mail, Bug, QrCode, Settings, BookOpen,
-  Sparkles, LogIn, LogOut, User as UserIcon, Cloud
+  Sparkles, LogIn, LogOut, User as UserIcon, Cloud, Smartphone, Download
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -24,6 +24,7 @@ interface NavbarProps {
   onOpenClaimsRegister: () => void;
   onOpenFraInfo?: () => void;
   onOpenAiAssistant?: () => void;
+  onOpenInstallModal?: () => void;
   activeView: 'editor' | 'preview' | 'fra-info';
   onToggleView: () => void;
   onOpenPrintDebugger?: () => void;
@@ -49,6 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenClaimsRegister,
   onOpenFraInfo,
   onOpenAiAssistant,
+  onOpenInstallModal,
   activeView,
   onToggleView,
   onOpenPrintDebugger,
@@ -110,6 +112,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <QrCode className="w-3 h-3 text-emerald-300" />
               <span>Verify Claim (QR)</span>
+            </button>
+          )}
+
+          {/* 📲 Install App Button in Top Bar */}
+          {onOpenInstallModal && (
+            <button
+              id="top-install-app-btn"
+              onClick={onOpenInstallModal}
+              className="flex items-center gap-1 px-2.5 py-0.5 bg-emerald-400 text-slate-950 hover:bg-emerald-300 rounded-full font-black text-[11px] transition-all shadow-md cursor-pointer animate-pulse"
+              title="Install App on Phone / PC for 100% Offline Access"
+            >
+              <Smartphone className="w-3 h-3 text-slate-950" />
+              <span>📲 Install App (PWA)</span>
             </button>
           )}
 

@@ -6,7 +6,7 @@ import {
   Users, Search, Plus, Archive, FileText, Download, Edit2, Trash2,
   FileCheck2, Clock, FolderOpen, ArrowRight, Trees, Sparkles, Filter,
   CheckCircle2, AlertCircle, Printer, X, Eye, Phone, MapPin, BookOpen,
-  HelpCircle, ShieldCheck, Mail, FileSpreadsheet
+  HelpCircle, ShieldCheck, Mail, FileSpreadsheet, Smartphone, Zap, WifiOff, Cable
 } from 'lucide-react';
 import { PortalLogo } from './PortalLogo';
 
@@ -19,6 +19,8 @@ interface DashboardProps {
   onOpenReports?: () => void;
   onOpenHelpDesk?: () => void;
   onOpenFraInfo?: () => void;
+  onOpenInstallModal?: () => void;
+  onOpenUsbExport?: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ 
@@ -29,7 +31,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onOpenClaimsRegister,
   onOpenReports,
   onOpenHelpDesk,
-  onOpenFraInfo
+  onOpenFraInfo,
+  onOpenInstallModal,
+  onOpenUsbExport
 }) => {
   const { user, profile, fetchClaimants, saveClaimant, deleteClaimant, fetchUserClaimsFromCloud, fetchUserDocuments } = useAuth();
   const { t, isRTL } = useTranslation();
@@ -293,6 +297,60 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         </div>
       </div>
+
+      {/* ========================================================================= */}
+      {/* 2.5. MOBILE & DESKTOP APP INSTALL BANNER                                  */}
+      {/* ========================================================================= */}
+      {onOpenInstallModal && (
+        <div 
+          onClick={onOpenInstallModal}
+          className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border border-emerald-500/40 hover:border-emerald-400 p-4 sm:p-5 rounded-3xl cursor-pointer shadow-lg hover:shadow-emerald-950/50 transition-all flex flex-col md:flex-row items-center justify-between gap-4 group"
+        >
+          <div className="flex items-center gap-4 text-left w-full md:w-auto">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+              <Smartphone className="w-6 h-6 animate-pulse" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-emerald-300 transition-colors">
+                  📲 Install FRA Portal App (PWA & Offline Ready)
+                </h3>
+                <span className="text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold uppercase">
+                  100% Offline
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Add to your phone or desktop for instant zero-lag form filling in remote forest & tribal areas.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+            {onOpenUsbExport && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenUsbExport();
+                }}
+                className="w-full sm:w-auto px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-105 cursor-pointer border border-teal-400/40"
+              >
+                <Cable className="w-4 h-4 text-teal-200 animate-pulse" />
+                <span>🔌 PC ➔ Mobile USB Export</span>
+              </button>
+            )}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenInstallModal();
+              }}
+              className="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-105 cursor-pointer"
+            >
+              <Download className="w-4 h-4 text-slate-950" />
+              <span>Install App (PWA)</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* 3. QUICK ACTIONS (4 Cards)                                                */}

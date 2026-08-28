@@ -11,19 +11,25 @@ import {
   Upload,
   ShieldCheck,
   FileJson,
+  Smartphone,
+  WifiOff,
+  Cable
 } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   onManualExport?: () => void;
+  onOpenInstallModal?: () => void;
+  onOpenUsbExport?: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
   onClose,
-  onRestoreSnapshot,
   onManualExport,
+  onOpenInstallModal,
+  onOpenUsbExport,
 }) => {
   const [isClearing, setIsClearing] = useState(false);
   const [clearSuccess, setClearSuccess] = useState(false);
@@ -95,6 +101,56 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 If you encounter form corruption or unexpected rendering issues, you can clear local application storage or perform a fresh reload.
               </p>
             </div>
+          </div>
+
+          {/* App Installation & Offline Access */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-2 border-b pb-2">
+              <Smartphone className="w-4 h-4 text-emerald-600" />
+              App Installation & Offline Access
+            </h3>
+
+            <div className="flex items-start justify-between gap-4 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/60">
+              <div>
+                <h4 className="font-bold text-slate-900 text-xs flex items-center gap-2">
+                  <span>Install FRA App on Phone / Computer</span>
+                  <span className="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">Offline Ready</span>
+                </h4>
+                <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                  Install as a Progressive Web App (PWA) on Android, iOS, or PC to fill forms without internet connection in forest areas.
+                </p>
+              </div>
+              {onOpenInstallModal && (
+                <button
+                  onClick={onOpenInstallModal}
+                  className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer hover:scale-105"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Install App</span>
+                </button>
+              )}
+            </div>
+
+            {onOpenUsbExport && (
+              <div className="flex items-start justify-between gap-4 p-4 rounded-2xl border border-teal-200 bg-teal-50/60">
+                <div>
+                  <h4 className="font-bold text-slate-900 text-xs flex items-center gap-2">
+                    <span>Direct USB Mobile App Transfer (PC ➔ Phone)</span>
+                    <span className="text-[10px] bg-teal-600 text-white px-2 py-0.5 rounded-full font-bold">USB Cable</span>
+                  </h4>
+                  <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                    Connect your phone to PC using USB data cable and copy the Android APK directly into phone storage without internet.
+                  </p>
+                </div>
+                <button
+                  onClick={onOpenUsbExport}
+                  className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer hover:scale-105"
+                >
+                  <Cable className="w-3.5 h-3.5" />
+                  <span>USB Export</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Storage & Reset Actions */}

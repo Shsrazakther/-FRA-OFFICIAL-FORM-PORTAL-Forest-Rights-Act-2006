@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Menu, X, Home, FileText, Users, Trees, ClipboardList, BookOpen, 
   Settings, LogOut, HelpCircle, FileCheck2, Database, Mail, Sparkles, Printer, User as UserIcon,
-  BarChart3, Activity, ShieldCheck
+  BarChart3, Activity, ShieldCheck, Smartphone, Download, Cable
 } from 'lucide-react';
 import { PortalLogo } from './PortalLogo';
 import { Footer } from './Footer';
@@ -28,6 +28,8 @@ interface SidebarLayoutProps {
   onOpenClaimsRegister: () => void;
   onOpenFraInfo?: () => void;
   onOpenAiAssistant?: () => void;
+  onOpenInstallModal?: () => void;
+  onOpenUsbExport?: () => void;
   activeView: 'dashboard' | 'editor' | 'preview' | 'fra-info';
   onToggleView: () => void;
   onOpenPrintDebugger?: () => void;
@@ -56,6 +58,8 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   onOpenFraInfo,
   onOpenHelpDesk,
   onOpenAiAssistant,
+  onOpenInstallModal,
+  onOpenUsbExport,
   onOpenSettings,
   onOpenAdmin,
   onOpenAuth,
@@ -231,6 +235,21 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               label={t('navReports')} 
               onClick={() => onOpenReports && onOpenReports()} 
             />
+            {onOpenUsbExport && (
+              <button
+                id="sidebar-usb-export-btn"
+                onClick={() => handleNav(onOpenUsbExport)}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all font-bold text-left mb-1 text-xs bg-gradient-to-r from-teal-950/90 to-slate-900 hover:from-teal-900 hover:to-slate-800 border border-teal-500/60 hover:border-teal-400 text-teal-300 shadow-sm cursor-pointer hover:scale-[1.02]"
+              >
+                <div className="flex items-center gap-3">
+                  <Cable className="w-4 h-4 text-teal-400 animate-pulse" />
+                  <span>🔌 Export APK via USB</span>
+                </div>
+                <span className="text-[10px] bg-teal-500/30 text-teal-200 border border-teal-400/40 px-2 py-0.5 rounded-full font-extrabold uppercase">
+                  PC ➔ Phone
+                </span>
+              </button>
+            )}
           </div>
 
           <div>
@@ -269,6 +288,21 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               label={t('navSettings')} 
               onClick={() => onOpenSettings && onOpenSettings()} 
             />
+            {onOpenInstallModal && (
+              <button
+                id="sidebar-install-app-btn"
+                onClick={() => handleNav(onOpenInstallModal)}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all font-bold text-left mb-1 text-xs bg-gradient-to-r from-emerald-950/80 to-teal-950/80 hover:from-emerald-900 hover:to-teal-900 border border-emerald-500/50 text-emerald-300 shadow-sm cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <Smartphone className="w-4 h-4 text-emerald-400 animate-pulse" />
+                  <span>📲 Install App (PWA)</span>
+                </div>
+                <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-extrabold uppercase">
+                  Offline
+                </span>
+              </button>
+            )}
             {(profile?.role === 'SUPER_ADMIN' || profile?.role === 'ADMIN') && (
               <NavItem 
                 active={false} 
@@ -338,6 +372,34 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                 >
                   <FileCheck2 className="w-4 h-4" />
                   <span>{t('save')} to {activeClaimantName || 'Cloud'}</span>
+                </button>
+              )}
+
+              {/* Install App Quick Action in Header */}
+              {onOpenInstallModal && (
+                <button
+                  id="header-install-app-btn"
+                  onClick={onOpenInstallModal}
+                  title="Install FRA App on Mobile / PC (100% Offline Support)"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white rounded-xl font-bold text-xs shadow-md border border-emerald-400/40 transition-all hover:scale-105 cursor-pointer shrink-0"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-emerald-200 animate-pulse" />
+                  <span className="hidden sm:inline">📲 Install App</span>
+                  <span className="sm:hidden">📲 App</span>
+                </button>
+              )}
+
+              {/* USB Export Quick Action in Header */}
+              {onOpenUsbExport && (
+                <button
+                  id="header-usb-export-btn"
+                  onClick={onOpenUsbExport}
+                  title="Download & Transfer APK to Android Phone via USB Cable"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-teal-700 to-cyan-800 hover:from-teal-600 hover:to-cyan-700 text-white rounded-xl font-bold text-xs shadow-md border border-teal-400/40 transition-all hover:scale-105 cursor-pointer shrink-0"
+                >
+                  <Cable className="w-3.5 h-3.5 text-teal-200 animate-pulse" />
+                  <span className="hidden sm:inline">🔌 USB Export</span>
+                  <span className="sm:hidden">🔌 USB</span>
                 </button>
               )}
 
